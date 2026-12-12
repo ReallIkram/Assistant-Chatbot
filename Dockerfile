@@ -7,8 +7,8 @@ COPY pyproject.toml uv.lock .python-version ./
 RUN --mount=type=secret,id=build_ca \
     if [ -f /run/secrets/build_ca ]; then export SSL_CERT_FILE=/run/secrets/build_ca; fi && \
     uv sync --locked --no-dev
-COPY app ./app
-COPY assistant.example.json ./
+COPY --chown=10001:10001 app ./app
+COPY --chown=10001:10001 assistant.example.json ./
 RUN useradd --system --uid 10001 assistant && mkdir /app/data && chown assistant /app/data
 USER assistant
 EXPOSE 3000

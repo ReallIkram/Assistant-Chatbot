@@ -55,7 +55,7 @@ docker run -d --name assistant-chatbot --restart unless-stopped \
   assistant-chatbot
 ```
 
-Terminate HTTPS at your reverse proxy and forward requests to port 3000. Configure the proxy to omit the webhook verification query string from access logs. A container hosting service can route to port 3000 directly and should mount persistent, writable storage at `/app/data`. With a private profile, mount it read-only at the path in `ASSISTANT_PROFILE`. Keep a single replica and one Uvicorn worker with this SQLite design. Back up the SQLite database securely because it contains messages and sender IDs.
+Terminate HTTPS at your reverse proxy and forward requests to port 3000. Configure the proxy to omit the webhook verification query string from access logs. A container hosting service can route to port 3000 directly and should mount persistent, writable storage at `/app/data`. With a private profile, mount it read-only at the path in `ASSISTANT_PROFILE` and make it readable by container UID 10001. Keep a single replica and one Uvicorn worker with this SQLite design. Back up the SQLite database securely because it contains messages and sender IDs.
 
 Replies to inbound messages use the 24-hour WhatsApp session window. The app does not send outbound templates. If a send is interrupted or ambiguous, check your phone or Meta before responding manually. Voice, calendar and reminders, email, chat imports, and retrieval over a larger knowledge base are future extensions.
 
