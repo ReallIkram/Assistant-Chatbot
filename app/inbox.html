@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant Inbox</title>
+<style>
+  :root { color-scheme: light dark; font: 16px system-ui, sans-serif; }
+  body { max-width: 48rem; margin: 3rem auto; padding: 0 1rem; }
+  form, article { border: 1px solid GrayText; padding: 1rem; border-radius: .6rem; margin: 1rem 0; }
+  input, textarea, button { font: inherit; padding: .5rem; }
+  textarea { display: block; width: 100%; box-sizing: border-box; margin: .5rem 0; }
+  button { margin: .25rem; }
+  .message { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>Assistant Inbox</h1>
+  <form id="login">
+    <label for="token">Admin token</label>
+    <input type="password" id="token" required autocomplete="off">
+    <button type="submit">Load inbox</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="messages" aria-label="Messages awaiting review"></section>
+</main>
+<script src="/inbox.js" defer></script>
+</html>
